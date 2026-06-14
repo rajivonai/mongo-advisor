@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mongo-advisor"
+version = "0.1.0"
+description = "MongoDB health advisor — prioritized findings, health score, replica set + index + slow op checks"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Rajiv", email = "saivadba@gmail.com" }]
+keywords = ["mongodb", "health", "advisor", "dba", "diagnostics", "replica-set", "atlas"]
+dependencies = ["pymongo>=4.6", "typer>=0.12", "rich>=13"]
+
+[project.scripts]
+mongo-advisor = "mongo_advisor.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/rajivonai/mongo-advisor"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mongo_advisor"]
